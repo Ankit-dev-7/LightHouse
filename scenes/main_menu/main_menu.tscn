@@ -1,0 +1,111 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0mm0000005"]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_mm"]
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_mm")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.0392157, 0.054902, 0.101961, 1)
+
+[node name="Box" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_right = 200.0
+offset_top = -160.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="Box"]
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 42
+horizontal_alignment = 1
+text = "LIGHTHOUSE: OVERDRIVE"
+
+[node name="Tagline" type="Label" parent="Box"]
+size_flags_horizontal = 4
+modulate = Color(0.545, 0.576, 0.655, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+text = "Keep the light alive. Push beyond the limit."
+
+[node name="PlayButton" type="Button" parent="Box"]
+custom_minimum_size = Vector2(240, 40)
+size_flags_horizontal = 4
+text = "PLAY"
+
+[node name="HowToButton" type="Button" parent="Box"]
+custom_minimum_size = Vector2(240, 40)
+size_flags_horizontal = 4
+text = "HOW TO PLAY"
+
+[node name="ExitButton" type="Button" parent="Box"]
+custom_minimum_size = Vector2(240, 40)
+size_flags_horizontal = 4
+text = "EXIT"
+
+[node name="HowToPanel" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="Dim" type="ColorRect" parent="HowToPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.0392157, 0.054902, 0.101961, 0.95)
+
+[node name="Box" type="VBoxContainer" parent="HowToPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_right = 400.0
+offset_top = -310.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="Text" type="Label" parent="HowToPanel/Box"]
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+text = "You are the keeper of the last lighthouse.
+Creatures rise from the ocean and crawl toward your light.
+
+CONTROLS
+  A / D or Left / Right ......... crank the beam
+  W / S or Up / Down ............ shift drive level
+  ESC ................................. pause
+
+DRIVE LEVELS
+  NORMAL ......... steady rotation, the machine cools down
+  OVERDRIVE ...... faster, brighter, deadlier — the heat climbs
+  MAXIMUM ........ a panic light. It will not last.
+
+THE MACHINE
+  Heat builds while you push. Above 60% the beam burns orange.
+  At the limit the machine seizes: four seconds of darkness.
+  Anything that reaches the island tears at the hull.
+
+Survive as long as you can. The light is the score."
+
+[node name="BackButton" type="Button" parent="HowToPanel/Box"]
+custom_minimum_size = Vector2(160, 40)
+size_flags_horizontal = 4
+text = "BACK"

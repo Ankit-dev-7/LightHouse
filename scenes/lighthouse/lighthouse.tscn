@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3 uid="uid://c0lh0000001"]
+
+[ext_resource type="Script" path="res://scripts/lighthouse.gd" id="1_lh"]
+[ext_resource type="Script" path="res://scripts/beam.gd" id="2_bm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lighthouse.png" id="3_tex"]
+
+[node name="Lighthouse" type="Node2D"]
+script = ExtResource("1_lh")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+z_index = 5
+texture = ExtResource("3_tex")
+scale = Vector2(0.35, 0.35)
+position = Vector2(0, 30)
+texture_filter = 0
+
+[node name="Beam" type="Node2D" parent="."]
+z_index = 10
+position = Vector2(0, -42)
+rotation = 0.0
+script = ExtResource("2_bm")
+
+[node name="BeamMesh" type="Polygon2D" parent="Beam"]
+
+[node name="OriginStub" type="Polygon2D" parent="Beam"]
+color = Color(1, 0.980, 0.900, 1.0)
+
+[node name="Detection" type="Area2D" parent="Beam"]
+
+[node name="Shape" type="CollisionPolygon2D" parent="Beam/Detection"]
+
+[node name="AmbientGlow" type="Polygon2D" parent="."]
+z_index = 2
+color = Color(1, 0.851, 0.439, 0.078)
+polygon = PackedVector2Array(100, 10, 85, 45, 50, 75, 0, 85, -50, 75, -85, 45, -100, 10, -85, -30, -50, -60, 0, -70, 50, -60, 85, -30)
+
+[node name="LampGlow" type="Polygon2D" parent="."]
+z_index = 13
+color = Color(1, 0.851, 0.439, 0.5)
+polygon = PackedVector2Array(14, 0, 10, 10, 0, 14, -10, 10, -14, 0, -10, -10, 0, -14, 10, -10)
+position = Vector2(0, -42)
+
+[node name="ShutdownGlow" type="Polygon2D" parent="."]
+visible = false
+z_index = 13
+color = Color(0.898, 0.28236, 0.30196, 0.6)
+polygon = PackedVector2Array(14, 0, 10, 10, 0, 14, -10, 10, -14, 0, -10, -10, 0, -14, 10, -10)
+position = Vector2(0, -42)
